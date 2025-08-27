@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steriliser Pre-check Activity</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brand-dark-purple: #532A8C;
+            --brand-light-purple: #9D8ABB;
+            --brand-bright-green: #7ABF49;
+            --brand-light-green: #96BF78;
+            --brand-light-grey: #F2F2F2;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--brand-light-grey);
+        }
+        .accordion-button {
+            transition: background-color 0.3s;
+        }
+        .accordion-button:not(.active) {
+             background-color: var(--brand-light-purple);
+        }
+        .accordion-button.active {
+            background-color: var(--brand-dark-purple);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-in-out, padding 0.5s ease-in-out;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .accordion-content.open {
+            max-height: 500px; /* Adjust as needed */
+            padding-top: 1rem; /* p-4 */
+            padding-bottom: 1rem; /* p-4 */
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease-in-out;
+        }
+        .accordion-button.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="text-slate-800 flex items-center justify-center min-h-screen p-4">
+
+    <div id="activity-container" class="w-full max-w-3xl mx-auto bg-white p-6 sm:p-8 rounded-2xl shadow-lg">
+        
+        <div class="text-center mb-8">
+            <h1 class="text-2xl sm:text-3xl font-bold" style="color: var(--brand-dark-purple);">Pre-Use Steriliser Checklist</h1>
+            <p class="text-slate-600 mt-2">Click on each item to expand and review the required checks before operating the equipment.</p>
+        </div>
+
+        <div id="accordion-container" class="space-y-3">
+            <!-- Accordion items will be dynamically inserted here -->
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DATA ---
+            const checklistData = [
+                {
+                    title: "Operational Readiness",
+                    content: "Verify that the machine has an adequate supply of water and appropriate chemicals. Ensure the fume containment system is fully operational and that the sterilisation cycles (i.e., processing times) are set correctly."
+                },
+                {
+                    title: "Machine Maintenance",
+                    content: "Regular maintenance is imperative. This includes emptying and cleaning tanks, pipes, strainers, and filters to prevent biofilms. The machine should also be inspected for valve failure, surface irregularities, fissuring, and filter failure, as these issues can trap microorganisms."
+                },
+                {
+                    title: "Audible Warning Alerts",
+                    content: "Verify the functionality of all audible alerts. This includes testing or checking the indicators for issues such as blockages, pump failures, and filters requiring replacement."
+                },
+                {
+                    title: "Chemical Addition & Indicators",
+                    content: "If your machine requires it, verify that the correct chemical is added in the accurate quantity. Also, ensure that chemical strip indicators are correctly placed within the load as per your organisation's policy."
+                },
+                {
+                    title: "Cycle Settings & Proof of Process",
+                    content: "Ensure the sterilisation cycles (i.e., the processing times) are set appropriately for the load. A print-out detailing the cycle parameters should be obtained for each cycle as a mandatory proof of process for your records."
+                }
+            ];
+
+            // --- DOM ELEMENTS ---
+            const accordionContainer = document.getElementById('accordion-container');
+
+            // --- FUNCTIONS ---
+            function initializeAccordion() {
+                checklistData.forEach((item, index) => {
+                    const accordionItem = document.createElement('div');
+                    accordionItem.className = 'border border-slate-200 rounded-lg overflow-hidden';
+                    
+                    accordionItem.innerHTML = `
+                        <h2>
+                            <button type="button" class="accordion-button flex items-center justify-between w-full p-4 font-semibold text-left text-white">
+                                <span>${item.title}</span>
+                                <svg class="accordion-icon w-6 h-6 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                            </button>
+                        </h2>
+                        <div class="accordion-content bg-slate-50 px-4">
+                            <p class="text-slate-600">${item.content}</p>
+                        </div>
+                    `;
+                    accordionContainer.appendChild(accordionItem);
+                });
+
+                addEventListeners();
+            }
+
+            function addEventListeners() {
+                const accordionButtons = document.querySelectorAll('.accordion-button');
+                accordionButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        const content = button.parentElement.nextElementSibling;
+                        
+                        // Toggle active class on button
+                        button.classList.toggle('active');
+                        
+                        // Toggle open class on content
+                        content.classList.toggle('open');
+                    });
+                });
+            }
+
+            // --- INITIALIZATION ---
+            initializeAccordion();
+        });
+    </script>
+</body>
+</html>
